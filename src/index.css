@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand */
+  --color-orange-accent: #E87722;
+  --color-orange-accent-hover: #D06A1C;
+  --color-dark-navy: #1C1C2E;
+
+  /* Surfaces */
+  --color-surface-white: #FFFFFF;
+  --color-surface-light: #F5F5F5;
+  --color-surface-input: #F4F4F4;
+
+  /* Text */
+  --color-text-primary: #111827;
+  --color-text-secondary: #6B7280;
+  --color-text-muted: #9CA3AF;
+  --color-text-inverse: #FFFFFF;
+  --color-text-inverse-muted: rgb(255 255 255 / 0.9);
+
+  /* Borders */
+  --color-border: #374151;
+  --color-border-subtle: rgb(31 41 55 / 0.5);
+  --color-border-light: #E5E7EB;
+
+  /* Accent */
+  --color-brand-blue: #4A90D9;
+
+  /* Hero overlay stops */
+  --color-hero-overlay-strong: rgb(15 15 25 / 0.88);
+  --color-hero-overlay-mid: rgb(15 15 25 / 0.65);
+  --color-hero-overlay-light: rgb(15 15 25 / 0.15);
+
+  /* Shadows */
+  --shadow-service-card: 0 8px 30px rgb(0 0 0 / 0.18);
+  --shadow-accent-glow: 0 10px 15px -3px rgb(232 119 34 / 0.2);
+
+  /* Typography */
+  --font-oswald: 'Oswald', sans-serif;
+  --font-lato: 'Lato', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.hero-gradient-overlay {
+  background: linear-gradient(
+    to right,
+    var(--color-hero-overlay-strong) 0%,
+    var(--color-hero-overlay-mid) 45%,
+    var(--color-hero-overlay-light) 75%,
+    transparent 100%
+  );
+}
+
+.contact-section-overlay {
+  background: rgb(28 28 46 / 0.82);
+}
