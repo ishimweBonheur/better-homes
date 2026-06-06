@@ -1,7 +1,5 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useState,
@@ -14,44 +12,16 @@ import {
   isRentable,
   type ProjectListing,
 } from '../data/projects'
-
-export type InquiryType = 'buy' | 'rent'
-
-export type CartItem = {
-  listing: ProjectListing
-  quantity: number
-  inquiryType: InquiryType
-}
-
-type CartContextValue = {
-  items: CartItem[]
-  itemCount: number
-  total: number
-  addToCart: (listing: ProjectListing, inquiryType?: InquiryType) => void
-  getInquiryType: (id: string) => InquiryType | undefined
-  removeFromCart: (id: string) => void
-  updateQuantity: (id: string, quantity: number) => void
-  clearCart: () => void
-  isInCart: (id: string) => boolean
-}
-
-const CartContext = createContext<CartContextValue | null>(null)
-const CART_KEY = 'better-cart'
+import {
+  CartContext,
+  CART_KEY,
+  loadCartItems,
+  type CartItem,
+  type InquiryType,
+} from './cartState'
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([])
-
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(CART_KEY)
-      if (raw) {
-        const parsed = JSON.parse(raw) as CartItem[]
-        setItems(parsed.map((i) => ({ ...i, inquiryType: i.inquiryType ?? 'buy' })))
-      }
-    } catch {
-      localStorage.removeItem(CART_KEY)
-    }
-  }, [])
+  const [items, setItems] = useState<CartItem[]>(loadCartItems)
 
   useEffect(() => {
     localStorage.setItem(CART_KEY, JSON.stringify(items))
@@ -127,10 +97,4 @@ export function CartProvider({ children }: { children: ReactNode }) {
   )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
-}
-
-export function useCart() {
-  const ctx = useContext(CartContext)
-  if (!ctx) throw new Error('useCart must be used within CartProvider')
-  return ctx
 }

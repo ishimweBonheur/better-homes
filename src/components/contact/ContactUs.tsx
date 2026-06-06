@@ -25,14 +25,14 @@ const contactInfo = [
   {
     icon: Phone,
     title: 'Call Us',
-    lines: ['+250 788 123 456', 'Mon – Sat, 8am – 6pm CAT'],
-    href: 'tel:+250788123456',
+    lines: ['+250 784 963 589', 'Mon – Sat, 8am – 6pm CAT'],
+    href: 'tel:+250784963589',
   },
   {
     icon: Mail,
     title: 'Email Us',
-    lines: ['contact@better-homes.rw', 'We reply within 24 hours'],
-    href: 'mailto:contact@better-homes.rw',
+    lines: ['ishimwebonheur078@gmail.com', 'We reply within 24 hours'],
+    href: 'mailto:ishimwebonheur078@gmail.com',
   },
   {
     icon: Clock,

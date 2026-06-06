@@ -1,62 +1,20 @@
 import {
-  createContext,
   useCallback,
-  useContext,
-  useEffect,
   useMemo,
   useState,
   type ReactNode,
 } from 'react'
-
-export type User = {
-  id: string
-  name: string
-  email: string
-}
-
-type StoredUser = User & { password: string }
-
-type AuthContextValue = {
-  user: User | null
-  isAuthenticated: boolean
-  login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>
-  register: (
-    name: string,
-    email: string,
-    password: string,
-  ) => Promise<{ success: boolean; error?: string }>
-  logout: () => void
-}
-
-const AuthContext = createContext<AuthContextValue | null>(null)
-
-const USERS_KEY = 'better-users'
-const SESSION_KEY = 'better-session'
-
-function loadUsers(): StoredUser[] {
-  try {
-    const raw = localStorage.getItem(USERS_KEY)
-    return raw ? (JSON.parse(raw) as StoredUser[]) : []
-  } catch {
-    return []
-  }
-}
-
-function saveUsers(users: StoredUser[]) {
-  localStorage.setItem(USERS_KEY, JSON.stringify(users))
-}
+import {
+  AuthContext,
+  loadSession,
+  loadUsers,
+  saveUsers,
+  SESSION_KEY,
+  type User,
+} from './authState'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
-
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(SESSION_KEY)
-      if (raw) setUser(JSON.parse(raw) as User)
-    } catch {
-      localStorage.removeItem(SESSION_KEY)
-    }
-  }, [])
+  const [user, setUser] = useState<User | null>(loadSession)
 
   const login = useCallback(async (email: string, password: string) => {
     const users = loadUsers()
@@ -81,7 +39,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { success: false, error: 'An account with this email already exists.' }
     }
 
-    const newUser: StoredUser = {
+    const newUser = {
       id: crypto.randomUUID(),
       name: name.trim(),
       email: email.trim().toLowerCase(),
@@ -112,10 +70,4 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
-}
-
-export function useAuth() {
-  const ctx = useContext(AuthContext)
-  if (!ctx) throw new Error('useAuth must be used within AuthProvider')
-  return ctx
 }

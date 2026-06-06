@@ -1,14 +1,12 @@
 import { Link } from 'react-router-dom'
 import { MapPin, Phone, Mail } from 'lucide-react'
 import { services } from '../data/services'
-import { FacebookIcon, InstagramIcon, LinkedInIcon, YouTubeIcon } from './ui/SocialIcons'
+import { InstagramIcon, LinkedInIcon } from './ui/SocialIcons'
 import Logo from './ui/Logo'
 
 const socialLinks = [
-  { href: 'https://facebook.com', label: 'Facebook', icon: FacebookIcon },
-  { href: 'https://instagram.com', label: 'Instagram', icon: InstagramIcon },
-  { href: 'https://linkedin.com', label: 'LinkedIn', icon: LinkedInIcon },
-  { href: 'https://youtube.com', label: 'YouTube', icon: YouTubeIcon },
+  { href: 'https://www.instagram.com/bonheur_2k/', label: 'Instagram', icon: InstagramIcon },
+  { href: 'https://www.linkedin.com/in/ishimwe-bonheur-28326040a/', label: 'LinkedIn', icon: LinkedInIcon },
 ]
 
 export default function Footer() {
@@ -76,14 +74,14 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2 md:gap-3">
                 <Phone size={16} className="text-orange-accent flex-shrink-0" />
-                <a href="tel:+250788123456" className="text-text-muted hover:text-orange-accent transition-colors text-xs md:text-sm font-lato">
-                  +250 788 123 456
+                <a href="tel:+250784963589" className="text-text-muted hover:text-orange-accent transition-colors text-xs md:text-sm font-lato">
+                  +250 784 963 589
                 </a>
               </div>
               <div className="flex items-center gap-2 md:gap-3">
                 <Mail size={16} className="text-orange-accent flex-shrink-0" />
-                <a href="mailto:contact@better-homes.rw" className="text-text-muted hover:text-orange-accent transition-colors text-xs md:text-sm font-lato">
-                  contact@better-homes.rw
+                <a href="mailto:ishimwebonheur078@gmail.com" className="text-text-muted hover:text-orange-accent transition-colors text-xs md:text-sm font-lato">
+                  ishimwebonheur078@gmail.com
                 </a>
               </div>
             </div>

@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import { Trash2, Plus, Minus, ShoppingBag } from 'lucide-react'
 import PageHero from '../components/ui/PageHero'
-import { useCart } from '../context/CartContext'
-import { useAuth } from '../context/AuthContext'
+import { useCart } from '../hooks/useCart'
+import { useAuth } from '../hooks/useAuth'
 import { formatPrice, formatRentPrice, getListingPrice, isProperty } from '../data/projects'
 
 export default function CartPage() {

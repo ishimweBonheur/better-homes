@@ -1,19 +1,18 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 
 export const LISTINGS_PAGE_SIZE = 6
 
 export function usePaginatedListings<T>(items: T[], pageSize = LISTINGS_PAGE_SIZE) {
-  const [page, setPage] = useState(1)
+  const [requestedPage, setPage] = useState(1)
+  const [prevItems, setPrevItems] = useState(items)
+
+  if (items !== prevItems) {
+    setPrevItems(items)
+    setPage(1)
+  }
 
   const totalPages = Math.max(1, Math.ceil(items.length / pageSize))
-
-  useEffect(() => {
-    setPage(1)
-  }, [items])
-
-  useEffect(() => {
-    if (page > totalPages) setPage(totalPages)
-  }, [page, totalPages])
+  const page = Math.min(requestedPage, totalPages)
 
   const paginatedItems = useMemo(() => {
     const start = (page - 1) * pageSize

@@ -12,7 +12,7 @@ import {
   isUnavailable,
   resolveInquiryType,
 } from '../../data/projects'
-import { useCart } from '../../context/CartContext'
+import { useCart } from '../../hooks/useCart'
 import ListingMarketBadge from './ListingMarketBadge'
 
 type ProjectListRowProps = {

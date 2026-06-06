@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X, ShoppingCart, User, LogOut } from 'lucide-react'
-import { useAuth } from '../context/AuthContext'
-import { useCart } from '../context/CartContext'
+import { useAuth } from '../hooks/useAuth'
+import { useCart } from '../hooks/useCart'
 import Logo from './ui/Logo'
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>

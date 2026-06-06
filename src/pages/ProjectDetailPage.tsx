@@ -18,8 +18,8 @@ import {
   isPlot,
 } from '../data/projects'
 import ListingMarketBadge from '../components/projects/ListingMarketBadge'
-import { useCart } from '../context/CartContext'
-import type { InquiryType } from '../context/CartContext'
+import { useCart } from '../hooks/useCart'
+import type { InquiryType } from '../context/cartState'
 
 export default function ProjectDetailPage() {
   const { id } = useParams<{ id: string }>()
@@ -51,7 +51,12 @@ export default function ProjectDetailPage() {
     )
   }
 
-  const contactUrl = `/contact?project=${encodeURIComponent(project.title)}`
+  // WhatsApp link
+  const whatsappNumber = '250784963589' // Without + or spaces
+  const whatsappMessage = `Hello, I'm interested in your products. I want a website. Can we discuss?`
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`
+
+
   const availabilityBadge =
     property && project.availability
       ? plot
@@ -275,13 +280,16 @@ export default function ProjectDetailPage() {
                   </button>
                 )}
 
-                <Link
-                  to={contactUrl}
+                {/* TALK TO US - WhatsApp Link */}
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full flex items-center justify-center gap-2 font-oswald font-bold uppercase text-sm tracking-widest px-8 py-3.5 rounded-md border-2 border-dark-navy text-dark-navy hover:bg-dark-navy hover:text-text-inverse transition-all duration-300"
                 >
                   <MessageCircle size={18} />
-                  Talk to Us
-                </Link>
+                  Talk to Us on WhatsApp
+                </a>
 
                 {inCart && (
                   <Link
