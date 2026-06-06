@@ -1,73 +1,83 @@
-# React + TypeScript + Vite
+# 🏗️ better homes - Construction & Real Estate Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![better homes Landing Page](landing.png)
 
-Currently, two official plugins are available:
+> A modern, responsive web application for construction services, renovation projects, and real estate listings in Rwanda.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 📋 Table of Contents
 
-## React Compiler
+- [🏗️ better homes - Construction \& Real Estate Platform](#️-better-homes---construction--real-estate-platform)
+  - [📋 Table of Contents](#-table-of-contents)
+  - [🎯 Overview](#-overview)
+    - [✨ Key Features](#-key-features)
+  - [🛠️ Tech Stack](#️-tech-stack)
+  - [🚀 Getting Started](#-getting-started)
+    - [Prerequisites](#prerequisites)
+    - [Installation](#installation)
+- [or](#or)
+- [or](#or-1)
+- [or](#or-2)
+- [or](#or-3)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🎯 Overview
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+**better homes** is a comprehensive platform that connects clients with construction and renovation services while providing a marketplace for real estate listings. Built with modern web technologies, it offers a seamless user experience for browsing projects, managing inquiries, and exploring property listings across Rwanda.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### ✨ Key Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Service Showcase**: Display construction, renovation, and extension services with detailed information
+- **Project Portfolio**: Browse completed projects with image galleries and detailed specifications
+- **Real Estate Marketplace**: Browse and filter properties for sale or rent with advanced search
+- **Interactive Cart System**: Add properties/services to a cart and manage inquiries
+- **Responsive Design**: Fully optimized for all devices from mobile to desktop
+- **WhatsApp Integration**: Direct communication with the team via WhatsApp
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🛠️ Tech Stack
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Category             | Technologies                                |
+| -------------------- | ------------------------------------------- |
+| **Frontend**         | React 18, TypeScript, Vite                  |
+| **Styling**          | Tailwind CSS, Lucide React Icons            |
+| **Routing**          | React Router DOM v6                         |
+| **Animations**       | Framer Motion, Custom Intersection Observer |
+| **State Management** | React Context API (Auth, Cart)              |
+| **Deployment**       | Vercel / Netlify ready                      |
+| **Development**      | ESLint, Prettier, Husky                     |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js (v18 or higher)
+- npm or yarn package manager
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+  git clone https://github.com/ishimweBonheur/better-homes.git
+  #or 
+  using ssh
+  git clone git@github.com:ishimweBonheur/better-homes.git
+
+   cd better-homes
+
+1. ** installing **
+    npm install
+# or
+yarn install
+# or 
+ pnpm install
+
+1. ** run **
+    npm run dev
+# or
+yarn dev
+# or
+pnpm run dev
