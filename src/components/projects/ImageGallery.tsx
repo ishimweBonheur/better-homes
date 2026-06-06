@@ -15,7 +15,7 @@ export default function ImageGallery({ images, alt }: ImageGalleryProps) {
 
   return (
     <div className="space-y-4">
-      <div className="relative overflow-hidden rounded-lg bg-surface-light aspect-[4/3]">
+      <div className="relative overflow-hidden rounded-lg bg-surface-light ">
         <img
           src={images[activeIndex]}
           alt={`${alt} — image ${activeIndex + 1}`}

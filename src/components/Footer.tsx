@@ -1,6 +1,14 @@
 import { Link } from 'react-router-dom'
-import { MapPin, Phone, Mail, Globe, Zap } from 'lucide-react'
+import { MapPin, Phone, Mail } from 'lucide-react'
 import { services } from '../data/services'
+import { FacebookIcon, InstagramIcon, LinkedInIcon, YouTubeIcon } from './ui/SocialIcons'
+
+const socialLinks = [
+  { href: 'https://facebook.com', label: 'Facebook', icon: FacebookIcon },
+  { href: 'https://instagram.com', label: 'Instagram', icon: InstagramIcon },
+  { href: 'https://linkedin.com', label: 'LinkedIn', icon: LinkedInIcon },
+  { href: 'https://youtube.com', label: 'YouTube', icon: YouTubeIcon },
+]
 
 export default function Footer() {
   return (
@@ -13,29 +21,26 @@ export default function Footer() {
               <span className="text-orange-accent ml-2">EXCELLENCE</span>
             </Link>
             <p className="text-text-muted text-xs md:text-sm font-lato leading-relaxed">
-              Your trusted partner for all construction and renovation projects.
+              Your trusted partner for construction and renovation across Rwanda.
             </p>
           </div>
 
           <div>
             <h4 className="font-oswald font-bold text-text-inverse uppercase tracking-wide mb-3 md:mb-4 text-xs md:text-sm">
-              Quick Links
+              Social Media
             </h4>
             <ul className="space-y-2 md:space-y-3">
-              {[
-                { to: '/', label: 'Home' },
-                { to: '/services', label: 'Services' },
-                { to: '/projects', label: 'Projects' },
-                { to: '/about', label: 'About Us' },
-                { to: '/contact', label: 'Contact' },
-              ].map((link) => (
-                <li key={link.to}>
-                  <Link
-                    to={link.to}
-                    className="text-text-muted hover:text-orange-accent transition-colors text-xs md:text-sm font-lato"
+              {socialLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 text-text-muted hover:text-orange-accent transition-colors text-xs md:text-sm font-lato"
                   >
+                    <link.icon size={16} className="flex-shrink-0 text-orange-accent/80" />
                     {link.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -67,20 +72,20 @@ export default function Footer() {
               <div className="flex items-start gap-2 md:gap-3">
                 <MapPin size={16} className="text-orange-accent mt-1 flex-shrink-0" />
                 <p className="text-text-muted text-xs md:text-sm font-lato leading-tight">
-                  123 Construction Street<br />
-                  New York, NY 10001
+                  KG 7 Ave, Kacyiru<br />
+                  Kigali, Rwanda
                 </p>
               </div>
               <div className="flex items-center gap-2 md:gap-3">
                 <Phone size={16} className="text-orange-accent flex-shrink-0" />
-                <a href="tel:+12125551234" className="text-text-muted hover:text-orange-accent transition-colors text-xs md:text-sm font-lato">
-                  +1 (212) 555-1234
+                <a href="tel:+250788123456" className="text-text-muted hover:text-orange-accent transition-colors text-xs md:text-sm font-lato">
+                  +250 788 123 456
                 </a>
               </div>
               <div className="flex items-center gap-2 md:gap-3">
                 <Mail size={16} className="text-orange-accent flex-shrink-0" />
-                <a href="mailto:contact@batir-excellence.com" className="text-text-muted hover:text-orange-accent transition-colors text-xs md:text-sm font-lato">
-                  contact@batir-excellence.com
+                <a href="mailto:contact@batir-excellence.rw" className="text-text-muted hover:text-orange-accent transition-colors text-xs md:text-sm font-lato">
+                  contact@batir-excellence.rw
                 </a>
               </div>
             </div>
@@ -93,15 +98,18 @@ export default function Footer() {
               © 2024 Batir Excellence. All rights reserved.
             </p>
             <div className="flex gap-4 md:gap-6">
-              <a href="#" className="text-text-muted hover:text-orange-accent transition-colors" aria-label="Website">
-                <Globe size={18} />
-              </a>
-              <a href="#" className="text-text-muted hover:text-orange-accent transition-colors" aria-label="Social">
-                <Zap size={18} />
-              </a>
-              <a href="mailto:contact@batir-excellence.com" className="text-text-muted hover:text-orange-accent transition-colors" aria-label="Email">
-                <Mail size={18} />
-              </a>
+              {socialLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-text-muted hover:text-orange-accent transition-colors"
+                  aria-label={link.label}
+                >
+                  <link.icon size={18} />
+                </a>
+              ))}
             </div>
           </div>
         </div>

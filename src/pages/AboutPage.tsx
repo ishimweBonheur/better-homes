@@ -2,10 +2,12 @@ import { Link } from 'react-router-dom'
 import PageHero from '../components/ui/PageHero'
 import WhyChooseUs from '../components/whyChooseUs/WhyChooseUs'
 import AnimateOnScroll from '../components/ui/AnimateOnScroll'
+import SectionBackground from '../components/ui/SectionBackground'
+import { sectionBackgrounds } from '../data/sectionBackgrounds'
 
 const milestones = [
-  { year: '2008', label: 'Founded in New York' },
-  { year: '2015', label: '200+ projects completed' },
+  { year: '2008', label: 'Founded in Kigali, Rwanda' },
+  { year: '2015', label: '200+ projects completed nationwide' },
   { year: '2020', label: 'Expanded to commercial sector' },
   { year: '2024', label: 'Real estate listings launched' },
 ]
@@ -15,10 +17,14 @@ export default function AboutPage() {
     <>
       <PageHero
         title="About Us"
-        subtitle="Building excellence in construction, renovation, and real estate for over 15 years."
+        subtitle="Building excellence in construction, renovation, and real estate across Rwanda for over 15 years."
       />
 
-      <section className="py-16 md:py-24 bg-surface-white">
+      <SectionBackground
+        image={sectionBackgrounds.about}
+        overlayClass="bg-surface-white/94"
+        className="py-16 md:py-24"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <AnimateOnScroll variant="slide-left">
@@ -26,9 +32,10 @@ export default function AboutPage() {
                 Who We Are
               </h2>
               <p className="text-text-secondary font-lato text-sm md:text-base leading-relaxed mb-4">
-                Batir Excellence is a full-service construction and real estate company dedicated to
-                delivering exceptional results. From custom home builds to property listings, we
-                combine craftsmanship with transparency at every stage.
+                Batir Excellence is a full-service construction and real estate company based in
+                Kigali, dedicated to delivering exceptional results across Rwanda. From custom home
+                builds to property listings, we combine craftsmanship with transparency at every
+                stage.
               </p>
               <p className="text-text-secondary font-lato text-sm md:text-base leading-relaxed mb-8">
                 Our team of architects, engineers, and project managers work collaboratively to
@@ -47,7 +54,7 @@ export default function AboutPage() {
                 {milestones.map((m) => (
                   <div
                     key={m.year}
-                    className="border border-border-light rounded-lg p-6 text-center hover:border-orange-accent/40 transition-colors"
+                    className="bg-surface-white/90 backdrop-blur-sm border border-border-light rounded-lg p-6 text-center hover:border-orange-accent/40 transition-colors"
                   >
                     <p className="font-oswald font-bold text-2xl text-orange-accent mb-2">{m.year}</p>
                     <p className="text-text-secondary text-xs font-lato">{m.label}</p>
@@ -57,7 +64,7 @@ export default function AboutPage() {
             </AnimateOnScroll>
           </div>
         </div>
-      </section>
+      </SectionBackground>
 
       <WhyChooseUs />
     </>

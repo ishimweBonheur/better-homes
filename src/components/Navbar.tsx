@@ -24,8 +24,8 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [pathname])
 
-  const useDarkNav = scrolled || !isHome
-  const textColor = useDarkNav ? 'text-dark-navy' : 'text-white'
+  const useSolidNav = scrolled || !isHome
+  const textColor = useSolidNav ? 'text-text-inverse' : 'text-white'
   const iconHover = 'hover:text-orange-accent'
 
   const closeMenu = () => setIsOpen(false)
@@ -33,8 +33,8 @@ export default function Navbar() {
   return (
     <nav
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        useDarkNav
-          ? 'bg-surface-white/95 backdrop-blur-md border-b border-border-light shadow-sm'
+        useSolidNav
+          ? 'bg-dark-navy/95 backdrop-blur-md border-b border-border-subtle shadow-lg'
           : 'bg-transparent border-transparent'
       }`}
     >
@@ -131,7 +131,7 @@ export default function Navbar() {
         </div>
 
         {isOpen && (
-          <div className="md:hidden pb-4 border-t border-border-light bg-surface-white">
+          <div className="md:hidden pb-4 border-t border-border bg-dark-navy/98">
             {[
               { to: '/', label: 'Home', end: true },
               { to: '/services', label: 'Services' },
@@ -146,7 +146,7 @@ export default function Navbar() {
                 onClick={closeMenu}
                 className={({ isActive }) =>
                   `block px-4 py-2 font-oswald uppercase text-xs tracking-wide hover:text-orange-accent ${
-                    isActive ? 'text-orange-accent' : 'text-dark-navy'
+                    isActive ? 'text-orange-accent' : 'text-text-inverse'
                   }`
                 }
               >
@@ -158,7 +158,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => { logout(); closeMenu() }}
-                className="block w-full text-left px-4 py-2 text-dark-navy font-oswald uppercase text-xs tracking-wide hover:text-orange-accent"
+                className="block w-full text-left px-4 py-2 text-text-inverse font-oswald uppercase text-xs tracking-wide hover:text-orange-accent"
               >
                 Sign Out ({user?.name})
               </button>
@@ -166,7 +166,7 @@ export default function Navbar() {
               <NavLink
                 to="/login"
                 onClick={closeMenu}
-                className="block px-4 py-2 text-dark-navy font-oswald uppercase text-xs tracking-wide hover:text-orange-accent"
+                className="block px-4 py-2 text-text-inverse font-oswald uppercase text-xs tracking-wide hover:text-orange-accent"
               >
                 Sign In
               </NavLink>

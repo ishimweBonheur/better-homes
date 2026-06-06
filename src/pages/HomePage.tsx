@@ -1,8 +1,11 @@
 import Hero from '../components/Hero'
 import ServiceBar from '../components/services/ServiceBar'
 import WhyChooseUs from '../components/whyChooseUs/WhyChooseUs'
+import ClientThoughts from '../components/testimonials/ClientThoughts'
+import { PartnersMarquee } from '../components/partners/PartnersBanner'
+
 import Projects from '../components/projects/Projects'
-import ContactUs from '../components/contact/ContactUs'
+
 
 export default function HomePage() {
   return (
@@ -11,9 +14,13 @@ export default function HomePage() {
         <Hero />
         <ServiceBar />
       </div>
+
       <WhyChooseUs />
       <Projects />
-      <ContactUs />
+
+      <ClientThoughts />
+
+      <PartnersMarquee />
     </>
   )
 }

@@ -6,19 +6,19 @@ const services = [
     icon: <HouseIcon />,
     title: 'Home Construction',
     subtitle: 'Custom new homes.',
-    link: '/services#construction',
+    link: '/services/construction',
   },
   {
     icon: <ToolsIcon />,
     title: 'Renovation & Extension',
     subtitle: 'Complete renovation work.',
-    link: '/services#renovation',
+    link: '/services/renovation',
   },
   {
     icon: <PaintRollerIcon />,
     title: 'Renovation Work',
     subtitle: 'Layouts and renovations.',
-    link: '/services#extension',
+    link: '/services/extension',
   },
 ]
 

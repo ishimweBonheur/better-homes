@@ -33,6 +33,7 @@
 
   /* Shadows */
   --shadow-service-card: 0 8px 30px rgb(0 0 0 / 0.18);
+  --shadow-section-card: 0 4px 20px rgb(0 0 0 / 0.1);
   --shadow-accent-glow: 0 10px 15px -3px rgb(232 119 34 / 0.2);
 
   /* Typography */
@@ -56,4 +57,21 @@ html {
 
 .contact-section-overlay {
   background: rgb(28 28 46 / 0.82);
+}
+
+.partners-track {
+  animation: partners-slide 30s linear infinite;
+}
+
+.partners-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes partners-slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
