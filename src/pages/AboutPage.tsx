@@ -22,28 +22,28 @@ export default function AboutPage() {
 
       <SectionBackground
         image={sectionBackgrounds.about}
-        overlayClass="bg-surface-white/94"
+        overlayClass="bg-overlay-light-soft"
         className="py-16 md:py-24"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container-site">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <AnimateOnScroll variant="slide-left">
-              <h2 className="font-oswald font-bold text-2xl md:text-4xl text-dark-navy uppercase tracking-wide mb-6">
+              <h2 className="text-section-title text-dark-navy mb-6">
                 Who We Are
               </h2>
-              <p className="text-text-secondary font-lato text-sm md:text-base leading-relaxed mb-4">
-                Batir Excellence is a full-service construction and real estate company based in
+              <p className="text-section-subtitle leading-relaxed mb-4">
+                better homes Rwanda is a full-service construction and real estate company based in
                 Kigali, dedicated to delivering exceptional results across Rwanda. From custom home
                 builds to property listings, we combine craftsmanship with transparency at every
                 stage.
               </p>
-              <p className="text-text-secondary font-lato text-sm md:text-base leading-relaxed mb-8">
+              <p className="text-section-subtitle leading-relaxed mb-8">
                 Our team of architects, engineers, and project managers work collaboratively to
                 ensure your vision becomes reality — on time and within budget.
               </p>
               <Link
                 to="/free-quote"
-                className="inline-block bg-orange-accent hover:bg-orange-accent-hover text-text-inverse font-oswald font-bold uppercase text-xs tracking-widest px-8 py-3 rounded-full transition-all duration-300 hover:shadow-accent-glow"
+                className="btn-primary rounded-md text-xs px-8 py-3"
               >
                 Start Your Project
               </Link>
@@ -54,7 +54,7 @@ export default function AboutPage() {
                 {milestones.map((m) => (
                   <div
                     key={m.year}
-                    className="bg-surface-white/90 backdrop-blur-sm border border-border-light rounded-lg p-6 text-center hover:border-orange-accent/40 transition-colors"
+                    className="card-section bg-surface-white/90 backdrop-blur-sm p-6 text-center hover:border-orange-accent/40 transition-colors"
                   >
                     <p className="font-oswald font-bold text-2xl text-orange-accent mb-2">{m.year}</p>
                     <p className="text-text-secondary text-xs font-lato">{m.label}</p>

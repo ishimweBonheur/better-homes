@@ -13,8 +13,7 @@ export default function ServiceBookingForm({ service }: ServiceBookingFormProps)
     setSubmitted(true)
   }
 
-  const inputClass =
-    'w-full bg-surface-input border border-border-light rounded-md px-4 py-3 text-sm font-lato text-text-primary placeholder:text-text-muted focus:outline-none focus:border-orange-accent focus:ring-2 focus:ring-orange-accent/20 transition-all duration-300'
+  const inputClass = 'field-input rounded-md'
 
   if (submitted) {
     return (
@@ -156,7 +155,7 @@ export default function ServiceBookingForm({ service }: ServiceBookingFormProps)
 
       <button
         type="submit"
-        className="w-full bg-orange-accent hover:bg-orange-accent-hover text-text-inverse font-oswald font-bold uppercase text-sm tracking-widest py-3.5 rounded-full transition-all duration-300 hover:shadow-accent-glow"
+        className="btn-primary-block rounded-full"
       >
         Submit Booking Request
       </button>

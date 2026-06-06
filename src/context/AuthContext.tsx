@@ -30,8 +30,8 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | null>(null)
 
-const USERS_KEY = 'batir-users'
-const SESSION_KEY = 'batir-session'
+const USERS_KEY = 'better-users'
+const SESSION_KEY = 'better-session'
 
 function loadUsers(): StoredUser[] {
   try {

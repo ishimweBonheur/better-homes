@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { MapPin, Phone, Mail } from 'lucide-react'
 import { services } from '../data/services'
 import { FacebookIcon, InstagramIcon, LinkedInIcon, YouTubeIcon } from './ui/SocialIcons'
+import Logo from './ui/Logo'
 
 const socialLinks = [
   { href: 'https://facebook.com', label: 'Facebook', icon: FacebookIcon },
@@ -13,20 +14,17 @@ const socialLinks = [
 export default function Footer() {
   return (
     <footer className="w-full bg-dark-navy border-t border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container-site">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 py-12 md:py-16">
           <div className="flex flex-col">
-            <Link to="/" className="text-xl md:text-2xl font-bold font-oswald mb-4">
-              <span className="text-text-inverse">BATIR</span>
-              <span className="text-orange-accent ml-2">EXCELLENCE</span>
-            </Link>
-            <p className="text-text-muted text-xs md:text-sm font-lato leading-relaxed">
+            <Logo linkToHome size="xl" className="mb-4" />
+            <p className="text-card-body text-text-muted leading-relaxed">
               Your trusted partner for construction and renovation across Rwanda.
             </p>
           </div>
 
           <div>
-            <h4 className="font-oswald font-bold text-text-inverse uppercase tracking-wide mb-3 md:mb-4 text-xs md:text-sm">
+            <h4 className="text-card-title text-text-inverse mb-3 md:mb-4">
               Social Media
             </h4>
             <ul className="space-y-2 md:space-y-3">
@@ -47,7 +45,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-oswald font-bold text-text-inverse uppercase tracking-wide mb-3 md:mb-4 text-xs md:text-sm">
+            <h4 className="text-card-title text-text-inverse mb-3 md:mb-4">
               Services
             </h4>
             <ul className="space-y-2 md:space-y-3">
@@ -65,7 +63,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-oswald font-bold text-text-inverse uppercase tracking-wide mb-3 md:mb-4 text-xs md:text-sm">
+            <h4 className="text-card-title text-text-inverse mb-3 md:mb-4">
               Contact
             </h4>
             <div className="space-y-3 md:space-y-4">
@@ -84,8 +82,8 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2 md:gap-3">
                 <Mail size={16} className="text-orange-accent flex-shrink-0" />
-                <a href="mailto:contact@batir-excellence.rw" className="text-text-muted hover:text-orange-accent transition-colors text-xs md:text-sm font-lato">
-                  contact@batir-excellence.rw
+                <a href="mailto:contact@better-homes.rw" className="text-text-muted hover:text-orange-accent transition-colors text-xs md:text-sm font-lato">
+                  contact@better-homes.rw
                 </a>
               </div>
             </div>
@@ -95,7 +93,7 @@ export default function Footer() {
         <div className="border-t border-border py-6 md:py-8">
           <div className="flex justify-between items-center flex-col md:flex-row gap-4">
             <p className="text-text-muted text-xs md:text-sm font-lato">
-              © 2024 Batir Excellence. All rights reserved.
+              © 2024 Better Homes. All rights reserved.
             </p>
             <div className="flex gap-4 md:gap-6">
               {socialLinks.map((link) => (

@@ -11,12 +11,14 @@ export default function PageHero({ title, subtitle, dark = true }: PageHeroProps
         dark ? 'bg-dark-navy text-text-inverse' : 'bg-surface-light text-dark-navy'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 className="font-oswald font-bold text-3xl md:text-5xl uppercase tracking-wider mb-3">
-          {title}
-        </h1>
+      <div className="container-site text-center">
+        <h1 className="text-page-title mb-3">{title}</h1>
         {subtitle && (
-          <p className={`font-lato text-sm md:text-base max-w-2xl mx-auto ${dark ? 'text-text-muted' : 'text-text-secondary'}`}>
+          <p
+            className={`text-section-subtitle max-w-2xl mx-auto ${
+              dark ? 'text-text-muted' : 'text-text-secondary'
+            }`}
+          >
             {subtitle}
           </p>
         )}

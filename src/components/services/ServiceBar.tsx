@@ -35,17 +35,19 @@ export default function ServiceBar() {
               key={service.title}
               to={service.link}
               className={`
-                flex-1 flex items-center gap-4 px-6 py-6 md:px-8 md:py-8
+                flex-1 flex items-center gap-3 px-4 py-4 md:px-5 md:py-4
                 hover:bg-surface-light/80 transition-colors duration-300
                 ${index !== services.length - 1 ? 'border-r border-border-subtle' : ''}
               `}
             >
-              <div className="flex-shrink-0 text-orange-accent">{service.icon}</div>
+              <div className="flex-shrink-0 text-orange-accent">
+                {service.icon}
+              </div>
               <div className="flex flex-col">
-                <h3 className="font-oswald font-bold text-dark-navy text-base md:text-lg tracking-wide">
+                <h3 className="font-oswald font-bold text-dark-navy text-sm md:text-base tracking-wide">
                   {service.title}
                 </h3>
-                <p className="text-text-secondary text-xs md:text-sm font-light leading-snug">
+                <p className="text-text-secondary text-xs font-light leading-snug">
                   {service.subtitle}
                 </p>
               </div>

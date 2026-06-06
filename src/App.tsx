@@ -12,6 +12,7 @@ import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import CartPage from './pages/CartPage'
 import ProjectDetailPage from './pages/ProjectDetailPage'
+import RealEstatePage from './pages/RealEstatePage'
 import ServiceDetailPage from './pages/ServiceDetailPage'
 
 export default function App() {
@@ -26,6 +27,7 @@ export default function App() {
               <Route path="services/:id" element={<ServiceDetailPage />} />
               <Route path="projects" element={<ProjectsPage />} />
               <Route path="projects/:id" element={<ProjectDetailPage />} />
+              <Route path="real-estate" element={<RealEstatePage />} />
               <Route path="about" element={<AboutPage />} />
               <Route path="contact" element={<ContactPage />} />
               <Route path="free-quote" element={<FreeQuotePage />} />

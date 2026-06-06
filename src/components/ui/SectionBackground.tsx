@@ -10,7 +10,7 @@ type SectionBackgroundProps = {
 
 export default function SectionBackground({
   image,
-  overlayClass = 'bg-surface-white/92',
+  overlayClass = 'bg-overlay-light',
   className = '',
   id,
   children,

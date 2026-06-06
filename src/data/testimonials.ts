@@ -12,7 +12,7 @@ export const testimonials: Testimonial[] = [
     name: 'Jean-Pierre Nkurunziza',
     role: 'Homeowner, Kigali',
     quote:
-      'Batir Excellence transformed our family home beyond expectations. Professional team, transparent communication, and delivered on time.',
+      'better homes Rwanda transformed our family home beyond expectations. Professional team, transparent communication, and delivered on time.',
     avatar:
       'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
   },
@@ -30,7 +30,7 @@ export const testimonials: Testimonial[] = [
     name: 'Emmanuel Habimana',
     role: 'Business Owner, Musanze',
     quote:
-      'From renovation to extension, every phase was handled with care. I would recommend Batir Excellence without hesitation.',
+      'From renovation to extension, every phase was handled with care. I would recommend better homes Rwanda without hesitation.',
     avatar:
       'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&q=80',
   },

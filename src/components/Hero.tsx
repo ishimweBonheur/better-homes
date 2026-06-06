@@ -171,7 +171,7 @@ export default function Hero() {
           >
             <Link
               to="/free-quote"
-              className="inline-block bg-orange-accent hover:bg-orange-accent-hover text-text-inverse font-oswald font-bold uppercase text-sm sm:text-base tracking-widest px-8 sm:px-10 py-3.5 sm:py-4 rounded transition-all duration-300 hover:shadow-accent-glow hover:scale-105"
+              className="btn-primary rounded"
             >
               Request a Quote
             </Link>

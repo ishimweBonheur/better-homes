@@ -3,11 +3,10 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X, ShoppingCart, User, LogOut } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
+import Logo from './ui/Logo'
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `font-oswald uppercase text-xs lg:text-sm tracking-wider hover:text-orange-accent transition-colors ${
-    isActive ? 'text-orange-accent' : ''
-  }`
+  `text-nav hover:text-orange-accent transition-colors ${isActive ? 'text-orange-accent' : ''}`
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -25,7 +24,7 @@ export default function Navbar() {
   }, [pathname])
 
   const useSolidNav = scrolled || !isHome
-  const textColor = useSolidNav ? 'text-text-inverse' : 'text-white'
+  const textColor = 'text-text-inverse'
   const iconHover = 'hover:text-orange-accent'
 
   const closeMenu = () => setIsOpen(false)
@@ -38,14 +37,9 @@ export default function Navbar() {
           : 'bg-transparent border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container-site">
         <div className="flex justify-between items-center h-16 md:h-20">
-          <Link to="/" className="flex items-center space-x-1 flex-shrink-0" onClick={closeMenu}>
-            <div className="text-lg sm:text-xl md:text-2xl font-bold font-oswald">
-              <span className={`transition-colors duration-300 ${textColor}`}>BATIR</span>
-              <span className="text-orange-accent ml-1 md:ml-2">EXCELLENCE</span>
-            </div>
-          </Link>
+          <Logo linkToHome size="lg" onClick={closeMenu} />
 
           <div className="hidden md:flex items-center space-x-5 lg:space-x-7">
             <NavLink to="/" end className={({ isActive }) => `${navLinkClass({ isActive })} ${textColor}`}>
@@ -53,6 +47,9 @@ export default function Navbar() {
             </NavLink>
             <NavLink to="/services" className={({ isActive }) => `${navLinkClass({ isActive })} ${textColor}`}>
               Services
+            </NavLink>
+            <NavLink to="/real-estate" className={({ isActive }) => `${navLinkClass({ isActive })} ${textColor}`}>
+              Real Estate
             </NavLink>
             <NavLink to="/projects" className={({ isActive }) => `${navLinkClass({ isActive })} ${textColor}`}>
               Projects
@@ -73,7 +70,7 @@ export default function Navbar() {
             >
               <ShoppingCart size={20} />
               {itemCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-orange-accent text-text-inverse text-[10px] font-bold rounded-full flex items-center justify-center">
+                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-orange-accent text-text-inverse text-caption font-bold rounded-full flex items-center justify-center">
                   {itemCount > 9 ? '9+' : itemCount}
                 </span>
               )}
@@ -103,10 +100,7 @@ export default function Navbar() {
               </Link>
             )}
 
-            <Link
-              to="/free-quote"
-              className="bg-orange-accent hover:bg-orange-accent-hover text-text-inverse font-oswald uppercase text-xs tracking-wide px-5 lg:px-6 py-2 lg:py-3 rounded-full transition-all duration-300 hover:shadow-lg hover:scale-105"
-            >
+            <Link to="/free-quote" className="btn-primary-sm">
               Free Quote
             </Link>
           </div>
@@ -115,7 +109,7 @@ export default function Navbar() {
             <Link to="/cart" className={`relative p-2 ${textColor}`} onClick={closeMenu}>
               <ShoppingCart size={22} />
               {itemCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-orange-accent text-text-inverse text-[10px] font-bold rounded-full flex items-center justify-center">
+                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-orange-accent text-text-inverse text-caption font-bold rounded-full flex items-center justify-center">
                   {itemCount}
                 </span>
               )}
@@ -135,6 +129,7 @@ export default function Navbar() {
             {[
               { to: '/', label: 'Home', end: true },
               { to: '/services', label: 'Services' },
+              { to: '/real-estate', label: 'Real Estate' },
               { to: '/projects', label: 'Projects' },
               { to: '/about', label: 'About Us' },
               { to: '/contact', label: 'Contact' },
@@ -145,7 +140,7 @@ export default function Navbar() {
                 end={link.end}
                 onClick={closeMenu}
                 className={({ isActive }) =>
-                  `block px-4 py-2 font-oswald uppercase text-xs tracking-wide hover:text-orange-accent ${
+                  `block px-4 py-2 text-nav hover:text-orange-accent ${
                     isActive ? 'text-orange-accent' : 'text-text-inverse'
                   }`
                 }
@@ -158,7 +153,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => { logout(); closeMenu() }}
-                className="block w-full text-left px-4 py-2 text-text-inverse font-oswald uppercase text-xs tracking-wide hover:text-orange-accent"
+                className="block w-full text-left px-4 py-2 text-text-inverse text-nav hover:text-orange-accent"
               >
                 Sign Out ({user?.name})
               </button>
@@ -166,7 +161,7 @@ export default function Navbar() {
               <NavLink
                 to="/login"
                 onClick={closeMenu}
-                className="block px-4 py-2 text-text-inverse font-oswald uppercase text-xs tracking-wide hover:text-orange-accent"
+                className="block px-4 py-2 text-text-inverse text-nav hover:text-orange-accent"
               >
                 Sign In
               </NavLink>
@@ -175,7 +170,7 @@ export default function Navbar() {
             <Link
               to="/free-quote"
               onClick={closeMenu}
-              className="block text-center w-[calc(100%-32px)] mt-3 mx-4 bg-orange-accent hover:bg-orange-accent-hover text-text-inverse font-oswald uppercase text-xs px-6 py-2 rounded-full transition-all"
+              className="block text-center w-[calc(100%-32px)] mt-3 mx-4 btn-primary-sm rounded-full"
             >
               Free Quote
             </Link>

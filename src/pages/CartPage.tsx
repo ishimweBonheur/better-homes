@@ -3,7 +3,7 @@ import { Trash2, Plus, Minus, ShoppingBag } from 'lucide-react'
 import PageHero from '../components/ui/PageHero'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
-import { formatPrice } from '../data/projects'
+import { formatPrice, formatRentPrice, getListingPrice, isProperty } from '../data/projects'
 
 export default function CartPage() {
   const { items, total, removeFromCart, updateQuantity, clearCart } = useCart()
@@ -21,7 +21,7 @@ export default function CartPage() {
               <p className="text-text-secondary font-lato mb-6">Your cart is empty.</p>
               <Link
                 to="/projects"
-                className="inline-block bg-orange-accent hover:bg-orange-accent-hover text-text-inverse font-oswald font-bold uppercase text-xs tracking-widest px-8 py-3 rounded-full transition-all"
+                className="btn-primary rounded-full text-xs px-8 py-3"
               >
                 Browse Projects
               </Link>
@@ -29,7 +29,7 @@ export default function CartPage() {
           ) : (
             <>
               <div className="space-y-4 mb-8">
-                {items.map(({ listing, quantity }) => (
+                {items.map(({ listing, quantity, inquiryType }) => (
                   <div
                     key={listing.id}
                     className="flex flex-col sm:flex-row gap-4 bg-surface-white border border-border-light rounded-lg p-4 md:p-5 shadow-sm"
@@ -44,8 +44,23 @@ export default function CartPage() {
                         {listing.title}
                       </h3>
                       <p className="text-text-secondary text-xs font-lato mt-1">{listing.location}</p>
+                      <span
+                        className={`inline-block mt-2 text-[0.65rem] font-oswald font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full ${
+                          inquiryType === 'rent'
+                            ? 'bg-brand-blue/15 text-brand-blue'
+                            : 'bg-orange-accent/15 text-orange-accent'
+                        }`}
+                      >
+                        {isProperty(listing)
+                          ? inquiryType === 'rent'
+                            ? 'Interested in Renting'
+                            : 'Interested in Buying'
+                          : 'Service Package'}
+                      </span>
                       <p className="font-oswald font-bold text-orange-accent mt-2">
-                        {formatPrice(listing.price)}
+                        {inquiryType === 'rent' && listing.rentPrice
+                          ? formatRentPrice(getListingPrice(listing, inquiryType))
+                          : formatPrice(getListingPrice(listing, inquiryType))}
                       </p>
                     </div>
                     <div className="flex items-center gap-3 sm:flex-col sm:items-end sm:justify-between">
@@ -72,7 +87,7 @@ export default function CartPage() {
                       <button
                         type="button"
                         onClick={() => removeFromCart(listing.id)}
-                        className="p-2 text-text-muted hover:text-red-500 transition-colors"
+                        className="p-2 text-text-muted hover:text-error transition-colors"
                         aria-label="Remove item"
                       >
                         <Trash2 size={18} />
@@ -104,14 +119,14 @@ export default function CartPage() {
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Link
                     to="/free-quote"
-                    className="flex-1 text-center bg-orange-accent hover:bg-orange-accent-hover text-text-inverse font-oswald font-bold uppercase text-xs tracking-widest px-6 py-3.5 rounded-full transition-all hover:shadow-accent-glow"
+                    className="flex-1 text-center btn-primary rounded-full text-xs px-6 py-3.5"
                   >
                     Request Consultation
                   </Link>
                   <button
                     type="button"
                     onClick={clearCart}
-                    className="font-oswald font-bold uppercase text-xs tracking-widest text-text-secondary hover:text-red-500 px-6 py-3.5 transition-colors"
+                    className="text-card-title text-text-secondary hover:text-error px-6 py-3.5 transition-colors"
                   >
                     Clear Cart
                   </button>

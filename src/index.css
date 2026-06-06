@@ -5,11 +5,13 @@
   --color-orange-accent: #E87722;
   --color-orange-accent-hover: #D06A1C;
   --color-dark-navy: #1C1C2E;
+  --color-brand-blue: #4A90D9;
 
   /* Surfaces */
   --color-surface-white: #FFFFFF;
   --color-surface-light: #F5F5F5;
   --color-surface-input: #F4F4F4;
+  --color-surface-auth: #F0F2F5;
 
   /* Text */
   --color-text-primary: #111827;
@@ -23,8 +25,25 @@
   --color-border-subtle: rgb(31 41 55 / 0.5);
   --color-border-light: #E5E7EB;
 
-  /* Accent */
-  --color-brand-blue: #4A90D9;
+  /* Overlays */
+  --color-overlay-dark: rgb(28 28 46 / 0.9);
+  --color-overlay-dark-medium: rgb(28 28 46 / 0.88);
+  --color-overlay-contact: rgb(28 28 46 / 0.82);
+  --color-overlay-feature: rgb(28 28 46 / 0.4);
+  --color-overlay-light: rgb(255 255 255 / 0.92);
+  --color-overlay-light-soft: rgb(255 255 255 / 0.94);
+  --color-overlay-light-muted: rgb(255 255 255 / 0.88);
+
+  /* Glass */
+  --color-glass: rgb(255 255 255 / 0.05);
+  --color-glass-border: rgb(255 255 255 / 0.1);
+  --color-glass-chip: rgb(255 255 255 / 0.1);
+  --color-glass-chip-border: rgb(255 255 255 / 0.2);
+
+  /* Feedback */
+  --color-error: #DC2626;
+  --color-error-bg: #FEF2F2;
+  --color-error-border: #FECACA;
 
   /* Hero overlay stops */
   --color-hero-overlay-strong: rgb(15 15 25 / 0.88);
@@ -34,11 +53,17 @@
   /* Shadows */
   --shadow-service-card: 0 8px 30px rgb(0 0 0 / 0.18);
   --shadow-section-card: 0 4px 20px rgb(0 0 0 / 0.1);
+  --shadow-project-card: 0 8px 40px rgb(15 23 42 / 0.1);
+  --shadow-auth-card: 0 20px 60px rgb(0 0 0 / 0.12);
+  --shadow-contact-hero: 0 20px 60px rgb(0 0 0 / 0.5);
+  --shadow-contact-form: 0 16px 48px rgb(0 0 0 / 0.35);
   --shadow-accent-glow: 0 10px 15px -3px rgb(232 119 34 / 0.2);
 
   /* Typography */
   --font-oswald: 'Oswald', sans-serif;
   --font-lato: 'Lato', sans-serif;
+  --text-caption: 0.625rem;
+  --text-caption--line-height: 1rem;
 }
 
 html {
@@ -56,7 +81,7 @@ html {
 }
 
 .contact-section-overlay {
-  background: rgb(28 28 46 / 0.82);
+  background: var(--color-overlay-contact);
 }
 
 .partners-track {
@@ -73,5 +98,210 @@ html {
   }
   100% {
     transform: translateX(-50%);
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .scroll-offset {
+    @apply scroll-mt-20 md:scroll-mt-24;
+  }
+
+  /* Typography */
+  .text-eyebrow {
+    @apply text-orange-accent text-xs font-oswald uppercase tracking-[0.2em];
+  }
+
+  .text-section-title {
+    @apply font-oswald font-bold text-xl md:text-2xl uppercase tracking-wider;
+  }
+
+  .text-page-title {
+    @apply font-oswald font-bold text-2xl md:text-3xl uppercase tracking-wider;
+  }
+
+  .text-section-subtitle {
+    @apply font-lato text-xs md:text-sm text-text-secondary;
+  }
+
+  .text-section-subtitle-muted {
+    @apply font-lato text-xs md:text-sm text-text-muted;
+  }
+
+  .text-card-title {
+    @apply font-oswald font-bold text-sm uppercase tracking-wide;
+  }
+
+  .text-card-body {
+    @apply font-lato text-xs leading-relaxed;
+  }
+
+  .text-caption {
+    @apply font-lato text-caption text-text-muted;
+  }
+
+  .text-nav {
+    @apply font-oswald uppercase text-xs lg:text-sm tracking-wider;
+  }
+
+  .text-logo {
+    @apply font-oswald font-bold text-lg sm:text-xl md:text-2xl;
+  }
+
+  .text-label {
+    @apply font-oswald font-semibold text-sm text-dark-navy uppercase tracking-wide;
+  }
+
+  /* Dividers */
+  .divider-line {
+    @apply h-px bg-border-light;
+  }
+
+  .divider-line-dark {
+    @apply h-px bg-border;
+  }
+
+  .divider-accent {
+    @apply h-px bg-orange-accent/50;
+  }
+
+  .section-header {
+    @apply flex items-center justify-center gap-3 mb-4 md:mb-5;
+  }
+
+  .section-header-line {
+    @apply h-px flex-1 bg-border-light;
+  }
+
+  .section-header-line-dark {
+    @apply h-px w-10 md:w-16 bg-border;
+  }
+
+  .section-header-line-accent {
+    @apply h-px flex-1 bg-orange-accent/50;
+  }
+
+  .section-header-line-accent-sm {
+    @apply h-px w-8 bg-orange-accent/50;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-orange-accent hover:bg-orange-accent-hover text-text-inverse font-oswald font-bold uppercase text-sm tracking-widest px-8 py-3.5 rounded-md transition-all duration-300 hover:shadow-accent-glow hover:scale-105;
+  }
+
+  .btn-primary-sm {
+    @apply inline-flex items-center justify-center bg-orange-accent hover:bg-orange-accent-hover text-text-inverse font-oswald uppercase text-xs tracking-wide px-5 lg:px-6 py-2 lg:py-3 rounded-md transition-all duration-300 hover:shadow-lg hover:scale-105;
+  }
+
+  .btn-primary-block {
+    @apply w-full bg-orange-accent hover:bg-orange-accent-hover text-text-inverse font-oswald font-bold uppercase text-sm tracking-widest py-3.5 rounded-xl transition-all duration-300 hover:shadow-lg disabled:opacity-60 flex items-center justify-center gap-2;
+  }
+
+  .btn-link {
+    @apply text-orange-accent hover:text-orange-accent-hover transition-colors;
+  }
+
+  .btn-link-bold {
+    @apply text-orange-accent hover:text-orange-accent-hover font-bold transition-colors;
+  }
+
+  /* Forms */
+  .field-input {
+    @apply w-full min-w-0 bg-surface-input border border-border-light rounded-xl px-4 py-3 sm:py-3.5 text-sm font-lato text-text-primary placeholder:text-text-muted focus:outline-none focus:border-orange-accent focus:ring-2 focus:ring-orange-accent/20 transition-all duration-300;
+  }
+
+  .field-input-icon {
+    @apply w-full min-w-0 bg-surface-input border border-border-light rounded-xl px-4 py-3 sm:py-3.5 pl-10 text-sm font-lato text-text-primary placeholder:text-text-muted focus:outline-none focus:border-orange-accent focus:ring-2 focus:ring-orange-accent/20 transition-all duration-300;
+  }
+
+  .field-input-btn {
+    @apply absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-secondary transition-colors;
+  }
+
+  .field-input-leading-icon {
+    @apply absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted;
+  }
+
+  .form-error {
+    @apply bg-error-bg border border-error-border rounded-xl px-4 py-3 flex items-start gap-3;
+  }
+
+  .form-error-text {
+    @apply text-error text-sm font-lato;
+  }
+
+  .form-divider {
+    @apply w-full border-t border-border-light;
+  }
+
+  .form-divider-label {
+    @apply relative flex justify-center text-xs font-lato text-text-muted;
+  }
+
+  .form-divider-chip {
+    @apply bg-surface-white px-3;
+  }
+
+  /* Cards */
+  .card-section {
+    @apply bg-surface-white border border-border-light rounded-lg shadow-section-card overflow-hidden;
+  }
+
+  .card-glass {
+    @apply bg-glass backdrop-blur-sm rounded-lg border border-glass-border;
+  }
+
+  .card-feature {
+    @apply relative z-30 px-4 py-4 md:px-5 md:py-5 border border-border/70 rounded-lg text-center bg-overlay-feature backdrop-blur-sm;
+  }
+
+  .card-overlap {
+    @apply bg-surface-white/95 backdrop-blur-sm shadow-section-card;
+  }
+
+  /* Auth */
+  .auth-page {
+    @apply min-h-[calc(100dvh-4rem)] md:min-h-[calc(100dvh-5rem)] flex items-center py-8 sm:py-12 md:py-16 bg-surface-auth relative overflow-x-hidden;
+  }
+
+  .auth-card {
+    @apply bg-surface-white rounded-xl sm:rounded-2xl overflow-hidden shadow-auth-card;
+  }
+
+  .auth-header {
+    @apply bg-dark-navy p-5 sm:p-6 md:p-8 text-center;
+  }
+
+  /* Decorations */
+  .deco-blur-accent {
+    @apply bg-orange-accent/5 rounded-full blur-3xl pointer-events-none;
+  }
+
+  .deco-blur-blue {
+    @apply bg-brand-blue/5 rounded-full blur-3xl pointer-events-none;
+  }
+
+  .deco-blur-accent-strong {
+    @apply bg-orange-accent/8 rounded-full blur-3xl pointer-events-none;
+  }
+
+  .deco-blur-blue-strong {
+    @apply bg-brand-blue/8 rounded-full blur-3xl pointer-events-none;
+  }
+
+  .filter-chip {
+    @apply font-oswald font-bold uppercase text-xs tracking-widest px-5 py-2.5 rounded-full transition-all duration-300 bg-surface-white text-dark-navy border border-border-light hover:border-orange-accent;
+  }
+
+  .filter-chip-active {
+    @apply bg-orange-accent text-text-inverse shadow-accent-glow border-transparent;
+  }
+
+  .accent-dot {
+    @apply w-1.5 h-1.5 rounded-full bg-orange-accent flex-shrink-0;
   }
 }

@@ -16,18 +16,17 @@ export default function QuoteForm({ variant = 'full' }: QuoteFormProps) {
   if (submitted) {
     return (
       <div className="bg-surface-white border border-border-light rounded-lg p-8 md:p-10 text-center shadow-md">
-        <h3 className="font-oswald font-bold text-2xl text-dark-navy uppercase mb-3">
+        <h3 className="text-section-title text-dark-navy mb-3">
           Request Received
         </h3>
-        <p className="text-text-secondary font-lato text-sm">
+        <p className="text-section-subtitle">
           Thank you! Our team will contact you within 24 hours with a personalized quote.
         </p>
       </div>
     )
   }
 
-  const inputClass =
-    'w-full bg-surface-input border border-border-light rounded-md px-4 py-3 text-sm font-lato text-text-primary placeholder:text-text-muted focus:outline-none focus:border-orange-accent focus:ring-2 focus:ring-orange-accent/20 transition-all duration-300'
+  const inputClass = 'field-input rounded-md'
 
   return (
     <form
@@ -100,7 +99,7 @@ export default function QuoteForm({ variant = 'full' }: QuoteFormProps) {
       <div className="flex justify-end mt-5">
         <button
           type="submit"
-          className="bg-orange-accent hover:bg-orange-accent-hover text-text-inverse font-oswald font-bold uppercase text-sm tracking-widest px-10 py-3.5 rounded-full transition-all duration-300 hover:shadow-accent-glow hover:scale-105"
+          className="btn-primary rounded-full"
         >
           Request Free Quote
         </button>
